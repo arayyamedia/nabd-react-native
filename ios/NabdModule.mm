@@ -11,7 +11,9 @@
 @interface NabdModule : NativeNabdSpecBase <NativeNabdSpec>
 @end
 
-@implementation NabdModule
+@implementation NabdModule {
+  NSInteger _generation;
+}
 
 + (NSString *)moduleName
 {
@@ -29,7 +31,7 @@
 {
   [super setEventEmitterCallback:eventEmitterCallbackWrapper];
   __weak NabdModule *weakSelf = self;
-  [NabdBridge attach:^(NSString *name, NSDictionary<NSString *, id> *body) {
+  _generation = [NabdBridge attach:^(NSString *name, NSDictionary<NSString *, id> *body) {
     NabdModule *m = weakSelf;
     if (m == nil) {
       return;
@@ -46,7 +48,7 @@
 
 - (void)invalidate
 {
-  [NabdBridge detach];
+  [NabdBridge detach:_generation];
 }
 
 - (void)promptForPermission:(RCTPromiseResolveBlock)resolve reject:(RCTPromiseRejectBlock)reject
@@ -132,6 +134,11 @@
 - (void)listenOpened
 {
   [NabdBridge listenOpened];
+}
+
+- (void)stopListeningOpened
+{
+  [NabdBridge stopListeningOpened];
 }
 
 @end

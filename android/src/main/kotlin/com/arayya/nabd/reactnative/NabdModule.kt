@@ -44,6 +44,10 @@ class NabdModule(context: ReactApplicationContext) : NativeNabdSpec(context) {
         main.post { Nabd.onOpened = opened }
     }
 
+    override fun stopListeningOpened() {
+        main.post { if (Nabd.onOpened === opened) Nabd.onOpened = null } // taps are kept again
+    }
+
     override fun promptForPermission(promise: Promise) {
         val activity = reactApplicationContext.currentActivity as? ComponentActivity
         if (activity == null) return permission(promise) // no screen to ask on: the answer as it stands

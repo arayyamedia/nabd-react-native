@@ -10,14 +10,29 @@ public final class NabdBridge: NSObject {
 
   /// Set by the module: (event name, payload). Called on the main thread.
   private static var emit: ((String, [String: Any]) -> Void)?
+  /// Which module is attached: a reload makes a new module, and the old one's detach may come after the new attach.
+  private static var generation = 0
+  private static let lock = NSLock()
 
-  /// The module is up: received pushes and login requests go to JS from now on.
-  @objc public static func attach(_ emit: @escaping (String, [String: Any]) -> Void) {
+  private static func current() -> Int {
+    lock.lock()
+    defer { lock.unlock() }
+    return generation
+  }
+
+  /// The module is up: received pushes and login requests go to JS from now on. Returns this module's generation.
+  @objc public static func attach(_ emit: @escaping (String, [String: Any]) -> Void) -> Int {
+    lock.lock()
+    generation += 1
+    let g = generation
+    lock.unlock()
     DispatchQueue.main.async {
+      guard g == current() else { return }
       self.emit = emit
       Nabd.onReceived = { o in self.emit?("received", payload(o)) }
       Nabd.onLoginNeeded = { self.emit?("loginNeeded", [:]) }
     }
+    return g
   }
 
   /// JS listens for taps: Nabd hands over the ones it kept (a tap that launched the app included).
@@ -27,9 +42,15 @@ public final class NabdBridge: NSObject {
     }
   }
 
-  /// The module goes away (reload): taps are kept again until the next listenOpened.
-  @objc public static func detach() {
+  /// JS has no tap handler any more: Nabd keeps taps again until the next listenOpened.
+  @objc public static func stopListeningOpened() {
+    DispatchQueue.main.async { Nabd.onOpened = nil }
+  }
+
+  /// The module goes away (reload): taps are kept again. Only the module that is still the current one clears.
+  @objc public static func detach(_ generation: Int) {
     DispatchQueue.main.async {
+      guard generation == current() else { return }
       Nabd.onOpened = nil
       Nabd.onReceived = nil
       Nabd.onLoginNeeded = nil

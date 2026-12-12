@@ -32,6 +32,7 @@ function fakeNative(over = {}) {
     clearLiveActivities: async () => false,
     resumeLiveActivities: async () => {},
     listenOpened: () => void calls.push(['listenOpened']),
+    stopListeningOpened: () => void calls.push(['stopListeningOpened']),
     onOpened: emitter('onOpened'),
     onReceived: emitter('onReceived'),
     onLoginNeeded: emitter('onLoginNeeded'),
@@ -133,4 +134,21 @@ test('received and login-needed events', () => {
   n.emit('onLoginNeeded', {})
   assert.deepEqual(got, ['m9', 'login'])
   assert.deepEqual(n.calls, [], 'receiving does not ask for taps')
+})
+
+test('taps are kept natively again when the last handler is removed, and handed over to the next one', () => {
+  const n = fakeNative()
+  const nabd = createNabd(n)
+  const a = nabd.onOpened(() => {})
+  const b = nabd.onOpened(() => {})
+  a.remove()
+  a.remove() // twice: counted once
+  assert.deepEqual(n.calls, [['listenOpened']])
+  b.remove()
+  assert.deepEqual(n.calls, [['listenOpened'], ['stopListeningOpened']])
+  const got = []
+  nabd.onOpened((o) => got.push(o.messageId))
+  assert.deepEqual(n.calls, [['listenOpened'], ['stopListeningOpened'], ['listenOpened']])
+  n.emit('onOpened', { messageId: 'kept' })
+  assert.deepEqual(got, ['kept'])
 })

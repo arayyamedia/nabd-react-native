@@ -14,6 +14,7 @@ PODS:
   - hermes-engine (260318099.0.9):
     - hermes-engine/Pre-built (= 260318099.0.9)
   - hermes-engine/Pre-built (260318099.0.9)
+  - NabdNotificationService (1.0.0)
   - NabdReactNative (1.0.0):
     - hermes-engine
     - RCTRequired
@@ -2028,6 +2029,7 @@ DEPENDENCIES:
   - fmt (from `build/rndeps-facades/fmt`)
   - glog (from `build/rndeps-facades/glog`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
+  - "NabdNotificationService (from `../node_modules/@trynabd/react-native/NabdNotificationService`)"
   - "NabdReactNative (from `../node_modules/@trynabd/react-native`)"
   - RCT-Folly (from `build/rndeps-facades/RCT-Folly`)
   - RCTDeprecation (from `build/rncore-facades/RCTDeprecation`)
@@ -2126,6 +2128,8 @@ EXTERNAL SOURCES:
   hermes-engine:
     :podspec: "../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec"
     :tag: hermes-v260318099.0.9
+  NabdNotificationService:
+    :path: "../node_modules/@trynabd/react-native/NabdNotificationService"
   NabdReactNative:
     :path: "../node_modules/@trynabd/react-native"
   RCT-Folly:
@@ -2295,6 +2299,7 @@ SPEC CHECKSUMS:
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
   glog: 3cf7cb46f743c4bc758ae3e6d9c15bd1b4cfd6d4
   hermes-engine: 319297c29f3f1ae72ab9c015de2a23b212be4cc2
+  NabdNotificationService: 01c94e6b8da38310538f6d298a29b85e6751a2df
   NabdReactNative: 57cc3b760daf653dd1819fa9d8d53682006be0d4
   RCT-Folly: 82921e585c0400eda46fac1068297aa9dfb035e4
   RCTDeprecation: 9c81470eb0d4d38bca195472a99bb0fd2d1fdb9e
@@ -2376,6 +2381,6 @@ SPEC CHECKSUMS:
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: de36ee4fb6f335996ca06536974d73c4b0bb2486
+PODFILE CHECKSUM: 0fc7e83e56a4e64053260216d2d41245cd9fe161
 
 COCOAPODS: 1.16.2

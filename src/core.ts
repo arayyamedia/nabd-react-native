@@ -56,6 +56,7 @@ export interface NabdNative {
   clearLiveActivities(): Promise<boolean>
   resumeLiveActivities(): Promise<void>
   listenOpened(): void
+  stopListeningOpened(): void
   readonly onOpened: Emitter
   readonly onReceived: Emitter
   readonly onLoginNeeded: Emitter
@@ -100,7 +101,8 @@ async function call<T>(f: () => Promise<T>): Promise<T> {
 }
 
 export function createNabd(native: NabdNative) {
-  let listeningOpened = false
+  // taps go to JS only while it has a handler; with none, the native side keeps them (none is lost)
+  let openedHandlers = 0
   return {
     /** Shows the system prompt when it can still be shown (Android 13+ and iPhone). Returns the answer. */
     promptForPermission: async (): Promise<NabdPermission> =>
@@ -167,16 +169,21 @@ export function createNabd(native: NabdNative) {
     resumeLiveActivities: (): Promise<void> => call(() => native.resumeLiveActivities()),
 
     /**
-     * A notification (or one of its buttons) was pressed. A tap that launched the app is kept and delivered to the
-     * first handler. Check `url` like any outside link before you navigate.
+     * A notification (or one of its buttons) was pressed. A tap that launched the app, or one that came while no
+     * handler was set, is kept and delivered to the next handler. Check `url` like any outside link before you navigate.
      */
     onOpened(handler: (opened: NabdOpened) => void): NabdSubscription {
       const sub = native.onOpened((p) => handler(openedOf(p)))
-      if (!listeningOpened) {
-        listeningOpened = true
-        native.listenOpened()
+      if (openedHandlers++ === 0) native.listenOpened()
+      let removed = false
+      return {
+        remove() {
+          if (removed) return
+          removed = true
+          sub.remove()
+          if (--openedHandlers === 0) native.stopListeningOpened()
+        },
       }
-      return sub
     },
 
     /** A Nabd push that arrived while the app is on screen (shown or not). */

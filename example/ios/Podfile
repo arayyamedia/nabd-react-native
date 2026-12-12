@@ -32,3 +32,8 @@ target 'NabdExample' do
     )
   end
 end
+
+# the Notification Service Extension (README §4)
+target 'NotificationService' do
+  pod 'NabdNotificationService', :path => '../node_modules/@trynabd/react-native/NabdNotificationService'
+end
