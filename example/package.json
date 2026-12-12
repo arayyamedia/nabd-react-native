@@ -1,0 +1,30 @@
+{
+  "name": "nabd-react-native-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small app that uses @trynabd/react-native from this repository (builds in CI on iOS and Android).",
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "start": "react-native start"
+  },
+  "dependencies": {
+    "@trynabd/react-native": "file:..",
+    "react": "19.3.0",
+    "react-native": "0.89.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "21.1.2",
+    "@react-native/babel-preset": "0.89.0",
+    "@react-native/metro-config": "0.89.0",
+    "@react-native/typescript-config": "0.89.0",
+    "@types/react": "^19.2.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">= 22.11.0"
+  }
+}

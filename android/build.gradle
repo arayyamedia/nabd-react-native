@@ -1,0 +1,43 @@
+// nabd-react-native for Android: the nabd-android SDK (src/main/kotlin/com/arayya/nabd/android, unchanged) and the
+// React Native module (com.arayya.nabd.reactnative). Built by the app's Gradle: AGP, Kotlin and React Native come
+// from the app.
+apply plugin: 'com.android.library'
+
+// AGP 9 compiles Kotlin itself unless the app turns that off (React Native apps do: android.builtInKotlin=false)
+def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
+def builtInKotlin = (providers.gradleProperty('android.builtInKotlin').orNull ?: 'true').toBoolean()
+if (agpMajor < 9 || !builtInKotlin) {
+  apply plugin: 'org.jetbrains.kotlin.android'
+}
+apply plugin: 'com.facebook.react'
+
+def safeExtGet(prop, fallback) {
+  rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+  namespace 'com.arayya.nabd.reactnative'
+  compileSdk safeExtGet('compileSdkVersion', 36)
+
+  defaultConfig {
+    minSdk safeExtGet('minSdkVersion', 24)
+    consumerProguardFiles 'consumer-rules.pro'
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+  compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+}
+
+dependencies {
+  implementation 'com.facebook.react:react-android'
+  // the nabd-android SDK's own dependencies
+  implementation 'com.google.firebase:firebase-messaging:24.1.2'
+  implementation 'androidx.core:core:1.13.1'
+  implementation 'androidx.activity:activity:1.9.3'
+}

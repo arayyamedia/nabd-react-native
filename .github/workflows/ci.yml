@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  js:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+      - run: npm pack --dry-run
+
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Example app dependencies
+        working-directory: example
+        run: npm ci
+      - name: Build the example app (debug, one ABI)
+        working-directory: example/android
+        run: ./gradlew assembleDebug -PreactNativeArchitectures=x86_64 --console=plain
+
+  ios:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use Xcode 26.6 (pinned so a new default Xcode cannot break CI; bump it on purpose)
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app && xcodebuild -version
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Example app dependencies
+        working-directory: example
+        run: npm ci
+      - name: Pods
+        working-directory: example/ios
+        run: pod install
+      - name: Build the example app (simulator, debug)
+        working-directory: example/ios
+        run: xcodebuild -workspace NabdExample.xcworkspace -scheme NabdExample -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -n 40; exit ${PIPESTATUS[0]}

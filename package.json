@@ -1,0 +1,72 @@
+{
+  "name": "@trynabd/react-native",
+  "version": "1.0.0",
+  "description": "Push notifications for React Native apps with Nabd: registration, identity-verified login, tags, notifications with pictures and buttons, taps, delivery and open receipts.",
+  "license": "MIT",
+  "author": "Arayya Media Group <info@arayya.net>",
+  "homepage": "https://trynabd.com/docs/react-native",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arayyamedia/nabd-react-native.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arayyamedia/nabd-react-native/issues"
+  },
+  "keywords": [
+    "react-native",
+    "push",
+    "push-notifications",
+    "notifications",
+    "fcm",
+    "apns",
+    "nabd"
+  ],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "react-native": "./src/index.ts",
+  "source": "./src/index.ts",
+  "files": [
+    "src",
+    "lib",
+    "ios",
+    "android/build.gradle",
+    "android/consumer-rules.pro",
+    "android/src/main",
+    "NabdReactNative.podspec",
+    "NabdNotificationService",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "codegenConfig": {
+    "name": "NabdReactNativeSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.arayya.nabd.reactnative"
+    },
+    "ios": {
+      "modulesProvider": {
+        "NabdReactNative": "NabdModule"
+      }
+    }
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.80.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "react": "19.3.0",
+    "react-native": "0.89.0",
+    "typescript": "^6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

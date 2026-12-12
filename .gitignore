@@ -1,0 +1,19 @@
+node_modules/
+lib/
+*.tgz
+.DS_Store
+# the example app
+example/ios/Pods/
+example/ios/build/
+example/android/.gradle/
+example/android/app/build/
+example/android/build/
+example/android/local.properties
+example/android/.kotlin/
+example/android/app/.cxx/
+example/vendor/
+android/build/
+android/.cxx/
+android/.gradle/
+xcuserdata/
+*.xcuserstate
