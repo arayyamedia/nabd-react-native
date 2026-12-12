@@ -29,6 +29,9 @@ public final class NabdBridge: NSObject {
     DispatchQueue.main.async {
       guard g == current() else { return }
       self.emit = emit
+      // a tap handler left by the previous module (its detach came too late) would emit before this JS listens:
+      // taps are kept natively until this module's own listenOpened
+      Nabd.onOpened = nil
       Nabd.onReceived = { o in self.emit?("received", payload(o)) }
       Nabd.onLoginNeeded = { self.emit?("loginNeeded", [:]) }
     }
