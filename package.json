@@ -1,6 +1,6 @@
 {
   "name": "@trynabd/react-native",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Push notifications for React Native apps with Nabd: registration, identity-verified login, tags, notifications with pictures and buttons, taps, delivery and open receipts.",
   "license": "MIT",
   "author": "Arayya Media Group <info@arayya.net>",

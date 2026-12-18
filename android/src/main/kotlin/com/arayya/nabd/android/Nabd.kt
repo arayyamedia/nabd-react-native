@@ -79,7 +79,7 @@ object Nabd {
     fun start(
         context: Context,
         appId: String,
-        endpoint: String = "https://push.arayya.net",
+        endpoint: String = "https://push.trynabd.com",
         firebase: NabdFirebaseOptions? = null,
         showInForeground: Boolean = true,
         debugLog: Boolean = false,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- The default API address is now `https://push.trynabd.com` (the same Nabd service; apps that pass their own address are not affected).
+
 ## 1.0.0
 
 - First release: React Native 0.80+ (New Architecture TurboModule) over the Nabd iOS and Android SDKs, carried inside

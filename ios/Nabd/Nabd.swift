@@ -41,7 +41,7 @@ public enum Nabd {
   /// Starts Nabd. Call once in `application(_:didFinishLaunchingWithOptions:)`, before it returns, so a tap that
   /// launched the app is not lost. Does not show the permission prompt: call `promptForPermission()` when it makes
   /// sense. `endpoint` must be https (http is accepted in debug builds, for a local Nabd).
-  public static func start(appId: String, endpoint: URL = URL(string: "https://push.arayya.net")!,
+  public static func start(appId: String, endpoint: URL = URL(string: "https://push.trynabd.com")!,
                            showInForeground: Bool = true, debugLog: Bool = false) {
     precondition(Thread.isMainThread, "Call Nabd.start on the main thread")
     #if DEBUG
